@@ -1,5 +1,5 @@
-# Logical architecture (high level)
-1) User interaction layer (chat / UI)
+**# Logical architecture (high level)**
+## 1) User interaction layer (chat / UI)
 
 Purpose: Provide a guided chat + quick actions (buttons, cards, links) for hybrid/remote joiners.
 
@@ -21,7 +21,7 @@ Quick-reply buttons for common answers (“Yes/No”, “I don’t know”, “E
 
 Contextual links to policies, learning, HR portals, team pages
 
-2) Flow orchestration layer (conversation brain)
+## 2) Flow orchestration layer (conversation brain)
 
 Purpose: Decide what to ask next, validate responses, branch by need, and route to channels/systems.
 
@@ -55,7 +55,7 @@ Escalation Router subflow (HR/IT/Manager/Docs)
 
 Profile/Personalization subflow (role, location, seniority, language preference)
 
-3) AI / Generative AI layer
+## 3) AI / Generative AI layer
 
 Purpose: Produce natural conversational prompts, generate summaries, and answer “how do I…?” queries.
 
@@ -77,7 +77,7 @@ Response shaping: enforce short, action-oriented outputs (e.g., “Ask one quest
 
 Summaries: at end of Day 1/Week 1/etc., generate a recap and “open items list” for the joiner + (optionally) manager
 
-4) Knowledge/content handling (onboarding questions + policies + docs)
+## 4) Knowledge/content handling (onboarding questions + policies + docs)
 
 Purpose: Ensure onboarding content is consistent, governed, and updatable without rebuilding logic.
 
@@ -107,7 +107,7 @@ Answer schema (canonical fields: start date, office location, manager, equipment
 
 Knowledge corpus (policies, HR FAQs, IT runbooks, team norms, cultural guidance) curated per geography
 
-5) Context & session management
+## 5) Context & session management
 
 Purpose: Maintain conversation context, onboarding stage, and “what’s already known” across sessions.
 
@@ -137,7 +137,7 @@ user_profile: role, geography, seniority, work pattern (hybrid/remote), timezone
 
 risk_flags: compliance/security blockers, wellbeing signals, urgent issues
 
-6) Integration layer (HR / ITSM / collaboration / docs)
+## 6) Integration layer (HR / ITSM / collaboration / docs)
 
 Purpose: Create tickets, check access, point to the right policy, notify stakeholders.
 
