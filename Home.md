@@ -1,11 +1,11 @@
 # Logical architecture (high level)
 ## 1) User interaction layer (chat / UI)
 
-Purpose: Provide a guided chat + quick actions (buttons, cards, links) for hybrid/remote joiners.
+**Purpose:** Provide a guided chat + quick actions (buttons, cards, links) for hybrid/remote joiners.
 
-aXet.flows mapping
+**aXet.flows mapping**
 
-UI nodes for the web/chat front-end 
+**UI nodes** for the web/chat front-end 
 
 aXet.flows_UserManual (1)
 
@@ -13,7 +13,7 @@ Use view-action for user-triggered actions and rx-view-action for proactive, ser
 
 aXet.flows_UserManual (1)
 
-Key UI capabilities
+**Key UI capabilities**
 
 “Chat” panel + onboarding checklist panel (stage-based)
 
@@ -21,11 +21,11 @@ Quick-reply buttons for common answers (“Yes/No”, “I don’t know”, “E
 
 Contextual links to policies, learning, HR portals, team pages
 
-## 2) Flow orchestration layer (conversation brain)
+**## 2) Flow orchestration layer (conversation brain)**
 
-Purpose: Decide what to ask next, validate responses, branch by need, and route to channels/systems.
+**Purpose:** Decide what to ask next, validate responses, branch by need, and route to channels/systems.
 
-aXet.flows mapping
+**aXet.flows mapping**
 
 Process control nodes for monitoring/error-handling and robustness 
 
@@ -43,7 +43,7 @@ aXet.flows_UserManual (1)
 
 aXet.flows_UserManual (1)
 
-Recommended subflow modules
+**Recommended subflow modules**
 
 Stage Manager subflow (Day 1/Week 1/Month 1/90 days)
 
@@ -51,11 +51,11 @@ Question Planner subflow (select next question, avoid repeats, handle dependenci
 
 Policy/Security Guardrails subflow (redaction, safe prompts, escalation rules)
 
-Escalation Router subflow (HR/IT/Manager/Docs)
+**Escalation Router subflow (HR/IT/Manager/Docs)**
 
 Profile/Personalization subflow (role, location, seniority, language preference)
 
-## 3) AI / Generative AI layer
+**## 3) AI / Generative AI layer**
 
 Purpose: Produce natural conversational prompts, generate summaries, and answer “how do I…?” queries.
 
@@ -63,13 +63,13 @@ aXet.flows mapping
 
 generativeai nodes for LLM interactions 
 
-aXet.flows_UserManual (1)
+**aXet.flows_UserManual (1)**
 
 Optionally start from the built-in AI Assistant → aXet.talk, which generates a working AI app skeleton where you then add credential configuration 
 
-aXet.flows_UserManual (1)
+**aXet.flows_UserManual (1)**
 
-AI usage patterns
+**AI usage patterns**
 
 Structured prompting: give the model the current stage, user profile, known answers, and the question framework “agenda”
 
@@ -77,23 +77,23 @@ Response shaping: enforce short, action-oriented outputs (e.g., “Ask one quest
 
 Summaries: at end of Day 1/Week 1/etc., generate a recap and “open items list” for the joiner + (optionally) manager
 
-## 4) Knowledge/content handling (onboarding questions + policies + docs)
+**## 4) Knowledge/content handling (onboarding questions + policies + docs)**
 
 Purpose: Ensure onboarding content is consistent, governed, and updatable without rebuilding logic.
 
-aXet.flows mapping
+**aXet.flows mapping**
 
 rag nodes if you want retrieval-augmented responses (ground answers in curated onboarding content) 
 
-aXet.flows_UserManual (1)
+**aXet.flows_UserManual (1)**
 
 storage nodes for files/content packages, plus parser nodes to read formats as needed 
 
-aXet.flows_UserManual (1)
+**aXet.flows_UserManual (1)**
 
 database / local-storage style data can be used to store the question library and joiner records (the platform supports internal DB patterns via assistants, and context can be made persistent via filesystem store configuration) 
 
-aXet.flows_UserManual (1)
+**aXet.flows_UserManual (1)**
 
  
 
@@ -107,7 +107,7 @@ Answer schema (canonical fields: start date, office location, manager, equipment
 
 Knowledge corpus (policies, HR FAQs, IT runbooks, team norms, cultural guidance) curated per geography
 
-## 5) Context & session management
+**## 5) Context & session management**
 
 Purpose: Maintain conversation context, onboarding stage, and “what’s already known” across sessions.
 
@@ -125,7 +125,7 @@ Note: default is in-memory (non-persistent across restarts) but can be configure
 
 aXet.flows_UserManual (1)
 
-State to track
+**State to track**
 
 onboarding_stage: Day1 / Week1 / Month1 / Day90
 
@@ -137,7 +137,7 @@ user_profile: role, geography, seniority, work pattern (hybrid/remote), timezone
 
 risk_flags: compliance/security blockers, wellbeing signals, urgent issues
 
-## 6) Integration layer (HR / ITSM / collaboration / docs)
+**## 6) Integration layer (HR / ITSM / collaboration / docs)**
 
 Purpose: Create tickets, check access, point to the right policy, notify stakeholders.
 
@@ -205,7 +205,7 @@ aXet.flows_UserManual (1)
 Conversation & logic flow (how questions are selected and adapted)
 Core orchestration loop (conceptual)
 
-Session starts
+**Session starts**
 
 identify user (SSO/app login pattern)
 
@@ -213,7 +213,7 @@ load profile + current onboarding stage
 
 initialize “question backlog” for that stage
 
-Ask-next decision
+**Ask-next decision**
 
 select next question using:
 
@@ -239,7 +239,7 @@ detect triggers:
 
 “I feel overwhelmed” → wellbeing resources + optional human handoff
 
-Respond & act
+**Respond & act**
 
 if informational: answer via RAG (preferred for policies) or standard response
 
@@ -247,7 +247,7 @@ if action needed: create ticket/case via integration, then push UI update via rx
 
 aXet.flows_UserManual (1)
 
-Stage progression
+**Stage progression**
 
 stage changes when:
 
@@ -267,8 +267,8 @@ If your runtime restarts are possible, rely on filesystem-based/persistent store
 
 aXet.flows_UserManual (1)
 
-Non-functional considerations
-Security & compliance
+**Non-functional considerations**
+**Security & compliance**
 
 Use credentials nodes (not msg) for secrets; avoid any design that tries to pass credentials through message payloads 
 
