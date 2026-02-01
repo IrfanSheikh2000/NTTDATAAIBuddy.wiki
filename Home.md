@@ -1,4 +1,4 @@
-# **# Logical architecture (high level)**
+# Logical architecture (high level)
 ## 1) User interaction layer (chat / UI)
 
 Purpose: Provide a guided chat + quick actions (buttons, cards, links) for hybrid/remote joiners.
