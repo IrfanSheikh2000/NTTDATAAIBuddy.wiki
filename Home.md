@@ -159,7 +159,7 @@ Important constraint: you cannot pass user credentials through msg (credentials 
 
 aXet.flows_UserManual (1)
 
-Typical integration endpoints
+**Typical integration endpoints**
 
 HRIS (start date confirmation, org, benefits links)
 
@@ -182,7 +182,7 @@ Before production deployment, you must pass Audit Status (including checks for u
 
 aXet.flows_UserManual (1)
 
-Where to place governance in the architecture
+**Where to place governance in the architecture**
 
 A dedicated Governance subflow invoked:
 
@@ -202,7 +202,7 @@ If you need OKTA-based login for enterprise access control, ensure your app patt
 
 aXet.flows_UserManual (1)
 
-Conversation & logic flow (how questions are selected and adapted)
+**Conversation & logic flow (how questions are selected and adapted)**
 Core orchestration loop (conceptual)
 
 **Session starts**
@@ -227,7 +227,7 @@ unresolved blockers (IT access, payroll setup)
 
 user preferences (remote/hybrid, geography)
 
-Capture & normalize response
+**Capture & normalize response**
 
 store answer in context/session + persistence store
 
@@ -257,7 +257,7 @@ completion threshold achieved (required questions done)
 
 persist stage, completion, and open_items
 
-Stage tracking approach
+**Stage tracking approach**
 
 Maintain onboarding_stage in persistent context / DB
 
@@ -267,8 +267,8 @@ If your runtime restarts are possible, rely on filesystem-based/persistent store
 
 aXet.flows_UserManual (1)
 
-**Non-functional considerations**
-**Security & compliance**
+****Non-functional considerations****
+****Security & compliance****
 
 Use credentials nodes (not msg) for secrets; avoid any design that tries to pass credentials through message payloads 
 
@@ -280,7 +280,7 @@ aXet.flows_UserManual (1)
 
 Add guardrails in a dedicated subflow: PII minimization, safe escalation, “don’t store sensitive free text unless necessary”
 
-Auditability & governance
+**Auditability & governance**
 
 Embed use case nodes in all relevant flows and run required audit + security scan prior to production deployment 
 
@@ -304,7 +304,7 @@ aXet.flows_UserManual (1)
 
 Keep conversational path lightweight; offload heavy integrations to asynchronous worker flows where feasible
 
-Maintainability & extensibility
+**Maintainability & extensibility**
 
 Heavy use of subflows to standardize:
 
